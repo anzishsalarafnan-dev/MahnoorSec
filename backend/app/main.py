@@ -45,3 +45,7 @@ app.add_middleware(
 from app.auth import router as auth_router
 
 app.include_router(auth_router)
+
+from app.detection import router as ai_router
+
+app.include_router(ai_router)
