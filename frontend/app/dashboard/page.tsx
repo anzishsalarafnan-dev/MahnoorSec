@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ChangeEvent } from "react";
+import { Suspense, useState, type ChangeEvent } from "react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 const traffic = [
@@ -73,7 +73,8 @@ export default function Dashboard() {
 
         <section className={card}>
           <h2 className="mb-4 font-semibold">Events over 24 hours</h2>
-          <ResponsiveContainer width="100%" height={240} initialDimension={{ width: 600, height: 240 }}>
+          <Suspense fallback={<div style={{ height: 240 }} />}>
+<ResponsiveContainer width="100%" height={240} initialDimension={{ width: 600, height: 240 }}>
             <AreaChart data={traffic}>
               <CartesianGrid stroke="#253149" vertical={false} />
               <XAxis dataKey="time" stroke="#94A3B8" fontSize={12} />
@@ -82,6 +83,7 @@ export default function Dashboard() {
               <Area dataKey="events" stroke="#22D3EE" fill="#3987FF" fillOpacity={0.2} />
             </AreaChart>
           </ResponsiveContainer>
+</Suspense>
         </section>
 
         <section id="alerts" className={card}>
