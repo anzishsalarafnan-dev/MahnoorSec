@@ -15,3 +15,11 @@ class Alert(Base):
     asset: Mapped[str] = mapped_column(String(100))
     status: Mapped[str] = mapped_column(String(20), default="Open")
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+
+class User(Base):
+    __tablename__ = "users"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str] = mapped_column(String(200), unique=True)
+    password_hash: Mapped[str] = mapped_column(String(200))

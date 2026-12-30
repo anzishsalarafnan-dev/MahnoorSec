@@ -28,7 +28,7 @@ export default function Dashboard() {
   useEffect(() => {
     const api = process.env.NEXT_PUBLIC_API_URL;
     if (!api) return;
-    fetch(`${api}/api/v1/alerts`)
+    fetch(`${api}/api/v1/alerts`, { headers: { Authorization: `Bearer ${sessionStorage.getItem("token")}` } })
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((rows: { id: number; severity: string; title: string; asset: string; status: string }[]) => {
         setAlerts(rows.map((r) => ({ ...r, id: `A-${r.id}`, level: r.severity })));
@@ -73,7 +73,7 @@ export default function Dashboard() {
       <main className="min-w-0 space-y-6 p-6">
         <header id="overview">
           <h1 className="font-display text-3xl font-bold">Security overview</h1>
-          <p className="mt-1 text-sm text-warn">{live ? "Alerts come from your local database." : "Alerts are simulated demonstration data."} Chart and event count are simulated.</p>
+          <p className="mt-1 text-sm text-warn">{live ? "Alerts come from your local database." : <>Alerts are simulated demonstration data. <a href="/login" className="underline">Log in</a></>} Chart and event count are simulated.</p>
         </header>
 
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

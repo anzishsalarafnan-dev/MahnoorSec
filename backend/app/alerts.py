@@ -5,6 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.auth import current_user
 from app.db import get_db
 from app.models import Alert
 
@@ -24,12 +25,12 @@ class AlertOut(AlertIn):
 
 
 @router.get("", response_model=list[AlertOut])
-def list_alerts(db: Session = Depends(get_db)):
+def list_alerts(db: Session = Depends(get_db), user=Depends(current_user)):
     return db.scalars(select(Alert).order_by(Alert.id.desc()).limit(100)).all()
 
 
 @router.post("", response_model=AlertOut, status_code=201)
-def create_alert(data: AlertIn, db: Session = Depends(get_db)):
+def create_alert(data: AlertIn, db: Session = Depends(get_db), user=Depends(current_user)):
     alert = Alert(**data.model_dump())
     db.add(alert)
     db.commit()
