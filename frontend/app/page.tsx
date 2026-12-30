@@ -18,7 +18,7 @@ export default function Home() {
     <main className="mx-auto max-w-6xl px-6">
       <nav className="flex items-center justify-between border-b border-line py-5">
         <span className="font-display text-xl font-bold">MahnoorSec</span>
-        <a href="#modules" className="text-sm text-muted hover:text-ink">Modules</a>
+        <a href="/dashboard" className="text-sm text-muted hover:text-ink">Dashboard</a>
       </nav>
 
       <section className="grid items-center gap-12 py-20 lg:grid-cols-2">
