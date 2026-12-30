@@ -28,3 +28,15 @@ async def hash_file(file: UploadFile) -> HashResult:
             raise HTTPException(413, "File is larger than 10 MB")
         digest.update(chunk)
     return HashResult(filename=file.filename or "unknown", size=size, sha256=digest.hexdigest())
+
+from app.alerts import router as alerts_router
+
+app.include_router(alerts_router)
+
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_methods=["GET"],
+)

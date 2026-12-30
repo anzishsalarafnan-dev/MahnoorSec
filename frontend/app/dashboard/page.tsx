@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState, type ChangeEvent } from "react";
+import { Suspense, useEffect, useState, type ChangeEvent } from "react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 const traffic = [
@@ -9,7 +9,7 @@ const traffic = [
   { time: "16:00", events: 380 }, { time: "20:00", events: 210 },
 ];
 
-const alerts = [
+const sample = [
   { id: "A-104", level: "Critical", title: "Failed logins followed by success", asset: "vpn-gateway", status: "Open" },
   { id: "A-103", level: "High", title: "Connection to suspicious domain", asset: "finance-pc-02", status: "Investigating" },
   { id: "A-102", level: "Medium", title: "Unusual DNS query volume", asset: "dns-server", status: "Open" },
@@ -22,6 +22,20 @@ const tone: Record<string, string> = {
 const card = "rounded-xl border border-line bg-panel p-5";
 
 export default function Dashboard() {
+  const [alerts, setAlerts] = useState(sample);
+  const [live, setLive] = useState(false);
+
+  useEffect(() => {
+    const api = process.env.NEXT_PUBLIC_API_URL;
+    if (!api) return;
+    fetch(`${api}/api/v1/alerts`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((rows: { id: number; severity: string; title: string; asset: string; status: string }[]) => {
+        setAlerts(rows.map((r) => ({ ...r, id: `A-${r.id}`, level: r.severity })));
+        setLive(true);
+      })
+      .catch(() => setLive(false));
+  }, []);
   const [level, setLevel] = useState("All");
   const [hash, setHash] = useState("");
   const shown = level === "All" ? alerts : alerts.filter((a) => a.level === level);
@@ -59,7 +73,7 @@ export default function Dashboard() {
       <main className="min-w-0 space-y-6 p-6">
         <header id="overview">
           <h1 className="font-display text-3xl font-bold">Security overview</h1>
-          <p className="mt-1 text-sm text-warn">Alerts and charts use simulated demonstration data.</p>
+          <p className="mt-1 text-sm text-warn">{live ? "Alerts come from your local database." : "Alerts are simulated demonstration data."} Chart and event count are simulated.</p>
         </header>
 
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
